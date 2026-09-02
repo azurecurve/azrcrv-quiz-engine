@@ -1,0 +1,29 @@
+.azrcrv-qe-wrap .form-table th {
+	width: 320px;
+}
+
+.azrcrv-qe-tab-panel {
+	margin-top: 15px;
+}
+
+.azrcrv-qe-settings label {
+	display: block;
+	margin-bottom: 6px;
+}
+
+.azrcrv-qe-quizzes-table td,
+.azrcrv-qe-quizzes-table th {
+	vertical-align: middle;
+}
+
+.azrcrv-qe-delete-quiz {
+	color: #b32d2e;
+	border-color: #b32d2e;
+}
+
+.azrcrv-qe-delete-quiz:hover,
+.azrcrv-qe-delete-quiz:focus {
+	color: #fff;
+	background: #b32d2e;
+	border-color: #b32d2e;
+}

@@ -1,0 +1,130 @@
+.azrcrv-qe-quiz {
+	max-width: 640px;
+	margin: 1.5em 0;
+	padding: 1.25em;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	font-size: 1em;
+	box-sizing: border-box;
+}
+
+.azrcrv-qe-notice {
+	font-style: italic;
+}
+
+.azrcrv-qe-prompt {
+	font-size: 1.2em;
+	font-weight: bold;
+	margin-bottom: 0.75em;
+}
+
+.azrcrv-qe-progress {
+	margin-bottom: 0.5em;
+	opacity: 0.75;
+}
+
+.azrcrv-qe-answer-row {
+	display: flex;
+	gap: 0.5em;
+	flex-wrap: wrap;
+}
+
+.azrcrv-qe-answer-input {
+	flex: 1 1 auto;
+	min-width: 200px;
+	padding: 0.4em 0.6em;
+	font-size: 1em;
+}
+
+.azrcrv-qe-submit,
+.azrcrv-qe-new-quiz,
+.azrcrv-qe-try-again {
+	padding: 0.4em 1em;
+	cursor: pointer;
+}
+
+.azrcrv-qe-new-quiz {
+	display: block;
+	margin-bottom: 1em;
+}
+
+.azrcrv-qe-try-again {
+	display: block;
+	margin-top: 1em;
+}
+
+.azrcrv-qe-score {
+	font-size: 1.3em;
+	font-weight: bold;
+	margin-bottom: 0.75em;
+}
+
+.azrcrv-qe-review-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.azrcrv-qe-review-item {
+	display: flex;
+	align-items: baseline;
+	gap: 0.5em;
+	padding: 0.4em 0;
+	border-bottom: 1px solid #ddd;
+}
+
+.azrcrv-qe-review-mark {
+	flex: 0 0 auto;
+	font-weight: bold;
+	width: 1.4em;
+}
+
+.azrcrv-qe-review-mark.is-correct {
+	color: #2a7f2a;
+}
+
+.azrcrv-qe-review-mark.is-incorrect {
+	color: #b32d2e;
+}
+
+.azrcrv-qe-review-details {
+	flex: 1 1 auto;
+}
+
+.azrcrv-qe-review-prompt {
+	font-weight: bold;
+}
+
+.azrcrv-qe-charmap {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.3em;
+	margin-top: 0.5em;
+}
+
+.azrcrv-qe-charmap-shift,
+.azrcrv-qe-charmap-char {
+	min-width: 2em;
+	padding: 0.3em 0.5em;
+	font-size: 1em;
+	line-height: 1;
+	background: #f0f0f1;
+	border: 1px solid #c3c4c7;
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+.azrcrv-qe-charmap-shift:hover,
+.azrcrv-qe-charmap-char:hover {
+	background: #e0e0e1;
+}
+
+.azrcrv-qe-charmap-shift.is-active {
+	background: #2271b1;
+	border-color: #2271b1;
+	color: #fff;
+}
+
+.azrcrv-qe-review-answer-line {
+	opacity: 0.85;
+}
