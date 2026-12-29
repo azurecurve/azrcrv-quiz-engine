@@ -2,7 +2,7 @@
 /**
  * ------------------------------------------------------------------------------
  * Plugin Name:		Quiz Engine
- * Description:		Upload CSV quiz files and expose them on the front end via a shortcode, as standard question/answer quizzes or bidirectional foreign-language vocabulary quizzes.
+ * Description:		Upload and manage standard question/answer, bidirectional foreign-language vocabulary and interactive foreign-language learning quizzes via a shortcode.
  * Version:			1.0.0
  * Requires CP:		1.0
  * Requires PHP:	8.2
@@ -42,6 +42,7 @@ const DEVELOPER_NAME      = DEVELOPER_SHORTNAME . ' | Development';
 const DEVELOPER_RAW_LINK  = 'https://development.azurecurve.co.uk/classicpress-plugins/';
 const DEVELOPER_LINK      = '<a href="' . DEVELOPER_RAW_LINK . '">' . DEVELOPER_NAME . '</a>';
 
+const PLUGIN_VERSION = '1.0.0';
 const PLUGIN_NAME       = 'Quiz Engine';
 const PLUGIN_SHORT_SLUG = 'quiz-engine';
 const PLUGIN_SLUG       = 'azrcrv-' . PLUGIN_SHORT_SLUG;

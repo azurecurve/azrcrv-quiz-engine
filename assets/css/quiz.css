@@ -40,7 +40,14 @@
 .azrcrv-qe-new-quiz,
 .azrcrv-qe-try-again {
 	padding: 0.4em 1em;
+	font: inherit;
+	color: #1d2327;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
 	cursor: pointer;
+	appearance: none;
+	-webkit-appearance: none;
 }
 
 .azrcrv-qe-new-quiz {
@@ -106,12 +113,15 @@
 .azrcrv-qe-charmap-char {
 	min-width: 2em;
 	padding: 0.3em 0.5em;
-	font-size: 1em;
+	font: inherit;
+	color: #1d2327;
 	line-height: 1;
 	background: #f0f0f1;
 	border: 1px solid #c3c4c7;
 	border-radius: 3px;
 	cursor: pointer;
+	appearance: none;
+	-webkit-appearance: none;
 }
 
 .azrcrv-qe-charmap-shift:hover,
@@ -128,3 +138,137 @@
 .azrcrv-qe-review-answer-line {
 	opacity: 0.85;
 }
+
+/* Foreign Language Learning - Word Match (Learning PRD s9.1) */
+
+.azrcrv-qe-wordmatch-options {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6em;
+}
+
+.azrcrv-qe-wordmatch-option {
+	padding: 0.6em 1em;
+	font: inherit;
+	color: #1d2327;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	cursor: pointer;
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+.azrcrv-qe-wordmatch-option:hover:not(:disabled):not(.is-correct):not(.is-wrong) {
+	background: #f0f0f1;
+}
+
+.azrcrv-qe-wordmatch-option:disabled {
+	cursor: default;
+	pointer-events: none;
+}
+
+.azrcrv-qe-wordmatch-option.is-correct {
+	color: #fff;
+	background: #2a7f2a;
+	border-color: #2a7f2a;
+}
+
+.azrcrv-qe-wordmatch-option.is-wrong {
+	color: #fff;
+	background: #b32d2e;
+	border-color: #b32d2e;
+}
+
+.azrcrv-qe-wordmatch-icon {
+	margin-left: 0.5em;
+	color: #fff;
+	font-weight: bold;
+}
+
+/* Foreign Language Learning - Matching Board (Learning PRD s9.2) */
+
+.azrcrv-qe-matching-board {
+	display: flex;
+	gap: 1.5em;
+}
+
+.azrcrv-qe-matching-column {
+	display: flex;
+	flex: 1 1 50%;
+	flex-direction: column;
+	gap: 0.5em;
+	min-width: 0;
+}
+
+.azrcrv-qe-matching-cell {
+	position: relative;
+	padding: 0.5em 1.75em 0.5em 0.75em;
+	font: inherit;
+	color: #1d2327;
+	text-align: left;
+	background: #fff;
+	border: 2px solid #c3c4c7;
+	border-radius: 4px;
+	cursor: pointer;
+	overflow-wrap: break-word;
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+.azrcrv-qe-matching-cell:hover:not(:disabled):not(.is-matched):not(.is-wrong-match) {
+	background: #f0f0f1;
+}
+
+.azrcrv-qe-matching-cell:disabled {
+	cursor: default;
+	pointer-events: none;
+}
+
+.azrcrv-qe-matching-cell.is-selected {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 2px rgba( 34, 113, 177, 0.3 );
+}
+
+.azrcrv-qe-matching-cell.is-wrong-match {
+	background: #fbeaea;
+	border-color: #b32d2e;
+}
+
+.azrcrv-qe-matching-cell.is-matched {
+	border-color: transparent;
+}
+
+.azrcrv-qe-matching-badge {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	min-width: 1.3em;
+	height: 1.3em;
+	line-height: 1.3em;
+	text-align: center;
+	font-size: 0.7em;
+	font-weight: bold;
+	background: rgba( 255, 255, 255, 0.35 );
+	border-radius: 50%;
+}
+
+/* Twelve matched-pair swatches (Learning PRD s7/s9.2), based on
+   ColorBrewer's "Paired" qualitative scheme: alternating light/dark
+   swatches so pairs differ in lightness as well as hue - lightness is
+   generally easier to distinguish than hue for most forms of colour vision
+   deficiency, which the numbered badge above then disambiguates fully
+   regardless of colour perception. Each swatch's text colour is picked for
+   WCAG-adequate contrast against its own background. */
+.azrcrv-qe-matched-c1  { background-color: #a6cee3; color: #1d2327; }
+.azrcrv-qe-matched-c2  { background-color: #1f78b4; color: #fff; }
+.azrcrv-qe-matched-c3  { background-color: #b2df8a; color: #1d2327; }
+.azrcrv-qe-matched-c4  { background-color: #33a02c; color: #1d2327; }
+.azrcrv-qe-matched-c5  { background-color: #fb9a99; color: #1d2327; }
+.azrcrv-qe-matched-c6  { background-color: #e31a1c; color: #fff; }
+.azrcrv-qe-matched-c7  { background-color: #fdbf6f; color: #1d2327; }
+.azrcrv-qe-matched-c8  { background-color: #ff7f00; color: #1d2327; }
+.azrcrv-qe-matched-c9  { background-color: #cab2d6; color: #1d2327; }
+.azrcrv-qe-matched-c10 { background-color: #6a3d9a; color: #fff; }
+.azrcrv-qe-matched-c11 { background-color: #ffff99; color: #1d2327; }
+.azrcrv-qe-matched-c12 { background-color: #b15928; color: #fff; }

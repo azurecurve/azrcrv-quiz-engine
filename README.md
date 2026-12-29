@@ -3,7 +3,7 @@
 
 # Description
 
-Upload simple text-file quizzes and make them available to visitors via a shortcode, as standard question/answer quizzes or bidirectional foreign-language vocabulary quizzes.
+Upload simple text-file quizzes and make them available to visitors via a shortcode, as standard question/answer quizzes, bidirectional foreign-language vocabulary quizzes, or click-based foreign-language learning games.
 
 # Installation Instructions
 
@@ -21,14 +21,23 @@ What is the capital of France?^Paris
 What is the capital of Japan?^Tokyo
 ```
 
-The same format is used for Foreign Language Vocabulary quizzes:
+The same format is used for Foreign Language Vocabulary and Foreign Language Learning quizzes:
 
 ```
 manger^to eat
 boire^to drink
 ```
 
-Files must be saved as UTF-8 text.
+Files must be saved as UTF-8 text. A Foreign Language Learning quiz additionally needs at least 4 question/answer pairs, since its Word Match round always offers three other items as wrong options alongside the correct one.
+
+## Foreign Language Learning
+
+Instead of typing an answer, the visitor plays a sequence of click-based rounds built from the same uploaded word list:
+
+* **Word Match** - a prompt word/phrase (either side, chosen at random) with four clickable options, one correct. A wrong pick is marked with a red cross and disabled, but the round stays open; the correct pick is marked with a green tick and the next round loads automatically after 2 seconds.
+* **Matching Board** - two columns of shuffled words to pair up by clicking one cell in each column. A correct pair locks in a shared colour and number badge; a wrong pair flashes red for a moment and can be tried again.
+
+Each round is independently chosen at random. There is no score for this quiz type - a round simply stays open until it's solved, however many attempts it takes - and the `questions` shortcode parameter means the number of **rounds** to attempt rather than the number of items, so a quiz may end sooner than requested if it runs out of unused words first. See the two new shortcode parameters below for controlling how many words a Matching Board round uses.
 
 ## The shortcode
 
@@ -36,14 +45,22 @@ Files must be saved as UTF-8 text.
 [azrcrv-qe name="French Verbs" questions="10"]
 ```
 
+For a Foreign Language Learning quiz, the Matching Board's word-count range can also be set per shortcode:
+
+```
+[azrcrv-qe name="French Verbs" questions="10" matching-min="4" matching-max="10"]
+```
+
 | Parameter | Required | Description |
 |---|---|---|
 | `name` | Yes | Must exactly match an uploaded quiz's name (not case sensitive). |
-| `questions` | No | How many items to ask. Defaults to the site-wide setting if omitted; capped automatically to the quiz's total item count. |
+| `questions` | No | How many items to ask. Defaults to the site-wide setting if omitted; capped automatically to the quiz's total item count. For a Foreign Language Learning quiz, this is the number of rounds instead - see above. |
+| `matching-min` | No | Foreign Language Learning quizzes only. Overrides the site's "Matching Round - Minimum Words" setting for this shortcode. |
+| `matching-max` | No | Foreign Language Learning quizzes only. Overrides the site's "Matching Round - Maximum Words" setting for this shortcode. |
 
 ## Special characters
 
-When uploading a quiz, you can optionally choose a **Language** from a built-in list of 30 Latin-alphabet languages (German, French, Italian, Spanish, and many more). If set, a row of buttons for that language's special characters (accents, umlauts, and similar) appears below the answer box while the quiz is being taken - for either quiz type - so visitors without the right keyboard layout can still type a correct answer. A Shift button switches the row to each character's uppercase form for the next click. This is purely a typing aid: answers are always matched without regard to case.
+When uploading a Standard or Foreign Language Vocabulary quiz, you can optionally choose a **Language** from a built-in list of 30 Latin-alphabet languages (German, French, Italian, Spanish, and many more). If set, a row of buttons for that language's special characters (accents, umlauts, and similar) appears below the answer box while the quiz is being taken, so visitors without the right keyboard layout can still type a correct answer. A Shift button switches the row to each character's uppercase form for the next click. This is purely a typing aid: answers are always matched without regard to case. Foreign Language Learning quizzes have no typed input, so this field isn't offered for that type.
 
 ## Changelog
 
@@ -53,7 +70,6 @@ When uploading a quiz, you can optionally choose a **Language** from a built-in 
 ## Other Notes
 
 ### About azurecurve
-
 
 **azurecurve** was one of the first plugin developers to start developing for ClassicPress; all plugins are available from [azurecurve Development](https://development.azurecurve.co.uk/) and are integrated with the [Update Manager plugin](https://directory.classicpress.net/plugins/update-manager) for fully integrated, no hassle, updates.
 

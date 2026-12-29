@@ -1,14 +1,22 @@
 <?php
 /*
 	settings functions - the site-wide default number of questions per
-	attempt is stored as a single option, shaped as:
+	attempt, plus (for Foreign Language Learning quizzes - Learning PRD
+	s7) the default Matching Board word-count range, is stored as a
+	single option, shaped as:
 
 	array(
 		'default-number-of-questions' => 10,
+		'matching-round-min-words'    => 4,
+		'matching-round-max-words'    => 10,
 	)
 
-	This is used whenever a [azrcrv-qe] shortcode omits its "questions"
-	parameter (see PRD s7.5 / s8.1).
+	'default-number-of-questions' is used whenever a [azrcrv-qe] shortcode
+	omits its "questions" parameter (see PRD s7.5 / s8.1); for Foreign
+	Language Learning quizzes this is the number of rounds, not items
+	(Learning PRD s8.1). The two 'matching-round-*-words' values are used
+	whenever a [azrcrv-qe] shortcode omits its "matching-min"/"matching-max"
+	parameters (Learning PRD s7.1).
 */
 
 /**
@@ -24,11 +32,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Absolute floor/ceiling for the Matching Board word-count range (Learning
+ * PRD s7): at least 2 words are needed to form a match, and 12 is the
+ * largest set of matched pairs we commit to a visually-distinct
+ * colour/number badge for (Learning PRD s9.2).
+ */
+const MATCHING_ROUND_MIN_WORDS_FLOOR   = 2;
+const MATCHING_ROUND_MAX_WORDS_CEILING = 12;
+
+/**
  * The plugin's built-in default values.
  */
 function get_builtin_settings() {
 	return array(
 		'default-number-of-questions' => 10,
+		'matching-round-min-words'    => 4,
+		'matching-round-max-words'    => 10,
 	);
 }
 
@@ -71,8 +90,38 @@ function sanitize_settings_from_post( $post_data ) {
 		}
 	}
 
+	// Matching Board word-count range (Learning PRD s7). A submitted value
+	// below the absolute floor is treated the same as "not submitted" -
+	// falls back to the built-in default - rather than being silently
+	// clamped up, since a bad max in particular should not be able to
+	// disable a stricter floor check the admin may not realise ran.
+	$matching_round_min_words = $builtin['matching-round-min-words'];
+	if ( isset( $post_data['matching-round-min-words'] ) ) {
+		$submitted = absint( $post_data['matching-round-min-words'] );
+		if ( $submitted >= MATCHING_ROUND_MIN_WORDS_FLOOR ) {
+			$matching_round_min_words = $submitted;
+		}
+	}
+
+	$matching_round_max_words = $builtin['matching-round-max-words'];
+	if ( isset( $post_data['matching-round-max-words'] ) ) {
+		$submitted = absint( $post_data['matching-round-max-words'] );
+		if ( $submitted >= MATCHING_ROUND_MIN_WORDS_FLOOR ) {
+			$matching_round_max_words = min( $submitted, MATCHING_ROUND_MAX_WORDS_CEILING );
+		}
+	}
+
+	// If the two ended up the wrong way round (e.g. the admin raised the
+	// minimum above the current maximum), lower the minimum to match
+	// rather than rejecting the whole save (Learning PRD s7).
+	if ( $matching_round_min_words > $matching_round_max_words ) {
+		$matching_round_min_words = $matching_round_max_words;
+	}
+
 	return array(
 		'default-number-of-questions' => $default_number_of_questions,
+		'matching-round-min-words'    => $matching_round_min_words,
+		'matching-round-max-words'    => $matching_round_max_words,
 	);
 }
 

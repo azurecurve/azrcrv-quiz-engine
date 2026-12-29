@@ -45,13 +45,11 @@ if ( ! is_multisite() ) {
 	global $wpdb;
 
 	$site_ids         = $wpdb->get_col( "SELECT blog_id FROM $wpdb->blogs" );
-	$original_site_id = get_current_blog_id();
 
 	foreach ( $site_ids as $site_id ) {
 		switch_to_blog( $site_id );
 
 		azrcrv_qe_uninstall_cleanup( $option_name, $quiz_post_type );
+		restore_current_blog();
 	}
-
-	switch_to_blog( $original_site_id );
 }

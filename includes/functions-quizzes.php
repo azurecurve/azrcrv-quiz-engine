@@ -26,16 +26,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * The two supported quiz types (PRD s2/s6). Kept as a single source of
- * truth so the upload form's <select>, the validation, and the shortcode
- * rendering logic can never drift out of step with one another.
+ * The three supported quiz types (PRD s2/s6; third type added by the
+ * Foreign Language Learning PRD). Kept as a single source of truth so the
+ * upload form's <select>, the validation, and the shortcode rendering
+ * logic can never drift out of step with one another.
  */
 function get_quiz_types() {
 	return array(
 		'standard'   => __( 'Standard', 'azrcrv-qe' ),
 		'vocabulary' => __( 'Foreign Language Vocabulary', 'azrcrv-qe' ),
+		'learning'   => __( 'Foreign Language Learning', 'azrcrv-qe' ),
 	);
 }
+
+/**
+ * The minimum number of items a Foreign Language Learning quiz must have
+ * (Learning PRD s6.1): a Word Match round always offers exactly 3
+ * distractors alongside the correct answer, drawn from the quiz's other
+ * items, so at least 4 items are needed for that round type to ever be
+ * playable at all.
+ */
+const LEARNING_TYPE_MINIMUM_ITEMS = 4;
 
 /**
  * Register the private custom post type used to store uploaded quizzes.
@@ -96,7 +107,7 @@ function get_quiz_by_name( $name ) {
 		return null;
 	}
 
-	foreach ( get_all_quizzes() as $quiz ) {
+	foreach ( get_posts( array( 'post_type' => QUIZ_POST_TYPE, 'post_status' => 'publish', 'title' => $name, 'posts_per_page' => -1, 'no_found_rows' => true, 'update_post_meta_cache' => false, 'update_post_term_cache' => false ) ) as $quiz ) {
 		if ( 0 === strcasecmp( $quiz->post_title, $name ) ) {
 			return $quiz;
 		}
@@ -187,8 +198,15 @@ function get_quiz_items( $post_id ) {
  */
 function parse_quiz_csv( $raw_content ) {
 
-	if ( ! mb_check_encoding( $raw_content, 'UTF-8' ) ) {
+	if ( 1 !== preg_match( '//u', $raw_content ) ) {
 		return array( 'error' => 'quiz-file-not-utf8' );
+	}
+
+	if ( substr( $raw_content, 0, 3 ) === "\xEF\xBB\xBF" ) {
+		$raw_content = substr( $raw_content, 3 );
+	}
+	if ( preg_match( '/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', $raw_content ) ) {
+		return array( 'error' => 'quiz-file-invalid-content' );
 	}
 
 	// Normalise line endings so Windows/Mac-authored files split correctly.
@@ -239,7 +257,7 @@ function parse_quiz_csv( $raw_content ) {
 
 /**
  * The upload form's fields are re-populated after a failed upload (PRD-
- * equivalent addition, not in the original PRD: on any validation failure,
+ * equivalent addition, not in the original PRD): on any validation failure,
  * everything except the file itself - which browsers never allow a page to
  * refill for security reasons - is carried across the redirect via a
  * short-lived, per-user transient, so the admin doesn't have to retype the
@@ -304,11 +322,11 @@ function handle_upload_quiz() {
 	// nonce can still have the submitted values carried back to the form -
 	// see save_quiz_upload_retry_data() above.
 	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified immediately below; these are read-only until then.
-	$name = isset( $_POST['quiz-name'] ) ? sanitize_text_field( wp_unslash( $_POST['quiz-name'] ) ) : '';
+	$name = isset( $_POST['quiz-name'] ) && is_string( $_POST['quiz-name'] ) ? sanitize_text_field( wp_unslash( $_POST['quiz-name'] ) ) : '';
 	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified immediately below; these are read-only until then.
-	$type = isset( $_POST['quiz-type'] ) ? sanitize_key( wp_unslash( $_POST['quiz-type'] ) ) : '';
+	$type = isset( $_POST['quiz-type'] ) && is_string( $_POST['quiz-type'] ) ? sanitize_key( wp_unslash( $_POST['quiz-type'] ) ) : '';
 	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified immediately below; these are read-only until then.
-	$language = isset( $_POST['quiz-language'] ) ? sanitize_key( wp_unslash( $_POST['quiz-language'] ) ) : '';
+	$language = isset( $_POST['quiz-language'] ) && is_string( $_POST['quiz-language'] ) ? sanitize_key( wp_unslash( $_POST['quiz-language'] ) ) : '';
 
 	// An unrecognised value (including the "- None -" option's empty
 	// value) is silently treated as "no language selected" - the same
@@ -335,6 +353,14 @@ function handle_upload_quiz() {
 		$fail( 'invalid-nonce' );
 	}
 
+	$replace_id = isset( $_POST['replace-id'] ) && is_scalar( $_POST['replace-id'] ) ? absint( $_POST['replace-id'] ) : 0;
+	if ( $replace_id ) {
+		$existing = get_post( $replace_id );
+		if ( ! $existing || QUIZ_POST_TYPE !== $existing->post_type || 'publish' !== $existing->post_status ) { $fail( 'quiz-not-found' ); }
+		$name = $existing->post_title;
+		$type = get_quiz_type( $replace_id );
+		$language = get_quiz_language( $replace_id );
+	}
 	if ( '' === $name ) {
 		$fail( 'quiz-name-missing' );
 	}
@@ -343,7 +369,7 @@ function handle_upload_quiz() {
 		$fail( 'quiz-type-invalid' );
 	}
 
-	if ( quiz_name_exists( $name ) ) {
+	if ( quiz_name_exists( $name, $replace_id ) ) {
 		$fail( 'quiz-name-in-use' );
 	}
 
@@ -354,12 +380,18 @@ function handle_upload_quiz() {
 	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce already verified above; $_FILES has no equivalent unslash helper.
 	$file = $_FILES['quiz-file'];
 
-	if ( UPLOAD_ERR_OK !== $file['error'] ) {
+	if ( ! is_array( $file ) || ! isset( $file['error'], $file['tmp_name'], $file['name'] ) || UPLOAD_ERR_OK !== $file['error'] || ! is_string( $file['tmp_name'] ) || ! is_string( $file['name'] ) || ! is_uploaded_file( $file['tmp_name'] ) ) {
 		$fail( 'quiz-file-upload-error' );
 	}
 
 	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_read_file_get_contents -- reading the PHP upload temp file directly; the file is never moved into the uploads directory (PRD s7.3 step 3), so WP_Filesystem's remote-stream abstraction buys nothing here.
-	$raw_content = file_get_contents( $file['tmp_name'] );
+	if ( ! in_array( strtolower( pathinfo( $file['name'], PATHINFO_EXTENSION ) ), array( 'txt', 'csv' ), true ) || filesize( $file['tmp_name'] ) > 2 * 1024 * 1024 ) {
+		$fail( 'quiz-file-invalid-upload' );
+	}
+	$raw_content = file_get_contents( $file['tmp_name'], false, null, 0, 2 * 1024 * 1024 + 1 );
+	if ( is_string( $raw_content ) && strlen( $raw_content ) > 2 * 1024 * 1024 ) {
+		$fail( 'quiz-file-invalid-upload' );
+	}
 
 	if ( false === $raw_content ) {
 		$fail( 'quiz-file-upload-error' );
@@ -372,6 +404,26 @@ function handle_upload_quiz() {
 		$fail( $parsed['error'], $extra_args );
 	}
 
+	// A Foreign Language Learning quiz needs a large enough item bank for
+	// Word Match's 3 distractors (Learning PRD s6.1) - checked here, after
+	// the file has otherwise parsed successfully, so this is reported as
+	// its own specific error rather than being conflated with a generic
+	// parsing failure.
+	if ( 'learning' === $type && count( $parsed['items'] ) < LEARNING_TYPE_MINIMUM_ITEMS ) {
+		$fail( 'quiz-file-insufficient-items-for-learning-type' );
+	}
+
+	if ( 'learning' === $type && ! build_learning_rounds( $parsed['items'], 1, MATCHING_ROUND_MIN_WORDS_FLOOR, MATCHING_ROUND_MIN_WORDS_FLOOR ) ) {
+		$fail( 'quiz-file-insufficient-distinct-items' );
+	}
+	if ( $replace_id ) {
+		$value = wp_json_encode( $parsed['items'] );
+		if ( false === $value || ( false === update_post_meta( $replace_id, '_azrcrv_qe_items', wp_slash( $value ) ) && get_post_meta( $replace_id, '_azrcrv_qe_items', true ) !== $value ) ) {
+			$fail( 'quiz-storage-error' );
+		}
+		delete_transient( get_quiz_upload_retry_transient_key() );
+		redirect_with_message( 'quiz-replaced' );
+	}
 	$post_id = wp_insert_post(
 		array(
 			'post_type'   => QUIZ_POST_TYPE,
@@ -381,7 +433,7 @@ function handle_upload_quiz() {
 		true
 	);
 
-	if ( is_wp_error( $post_id ) ) {
+	if ( ! $post_id || is_wp_error( $post_id ) ) {
 		$fail( 'quiz-file-upload-error' );
 	}
 
@@ -400,10 +452,18 @@ function handle_upload_quiz() {
 	// problem, but doing it uniformly matches WordPress's own documented
 	// API contract for update_post_meta() rather than relying on today's
 	// values happening not to need it.
-	update_post_meta( $post_id, '_azrcrv_qe_type', wp_slash( $type ) );
-	update_post_meta( $post_id, '_azrcrv_qe_language', wp_slash( $language ) );
-	update_post_meta( $post_id, '_azrcrv_qe_items', wp_slash( wp_json_encode( $parsed['items'] ) ) );
-	update_post_meta( $post_id, '_azrcrv_qe_source_filename', wp_slash( sanitize_file_name( $file['name'] ) ) );
+	$metadata = array(
+		'_azrcrv_qe_type' => $type,
+		'_azrcrv_qe_language' => $language,
+		'_azrcrv_qe_items' => wp_json_encode( $parsed['items'] ),
+		'_azrcrv_qe_source_filename' => sanitize_file_name( $file['name'] ),
+	);
+	foreach ( $metadata as $key => $value ) {
+		if ( false === $value || ( false === update_post_meta( $post_id, $key, wp_slash( $value ) ) && ( ! metadata_exists( 'post', $post_id, $key ) || get_post_meta( $post_id, $key, true ) !== $value ) ) ) {
+			wp_delete_post( $post_id, true );
+			$fail( 'quiz-storage-error' );
+		}
+	}
 
 	// Clear any leftover retry data from a previous failed attempt, so a
 	// subsequent upload doesn't get pre-filled with stale values.
@@ -437,8 +497,25 @@ function handle_delete_quiz() {
 
 	// Force-delete, no trash - a deleted quiz's content has no reason to
 	// linger (PRD s7.4).
-	wp_delete_post( $post_id, true );
+	if ( ! wp_delete_post( $post_id, true ) ) {
+		redirect_with_message( 'quiz-storage-error' );
+	}
 
 	redirect_with_message( 'quiz-deleted' );
 }
 add_action( 'admin_post_' . PLUGIN_UNDERSCORE . '_delete_quiz', __NAMESPACE__ . '\\handle_delete_quiz' );
+
+function handle_download_quiz() {
+	if ( ! current_user_can( 'manage_options' ) ) { wp_die( esc_html__( 'You do not have permissions to perform this action.', 'azrcrv-qe' ) ); }
+	$id = isset( $_GET['quiz_id'] ) && is_scalar( $_GET['quiz_id'] ) ? absint( $_GET['quiz_id'] ) : 0;
+	check_admin_referer( PLUGIN_HYPHEN . '-download-quiz-' . $id, PLUGIN_HYPHEN . '-nonce' );
+	$quiz = get_post( $id );
+	if ( ! $quiz || QUIZ_POST_TYPE !== $quiz->post_type ) { redirect_with_message( 'quiz-not-found' ); }
+	nocache_headers();
+	header( 'Content-Type: text/plain; charset=UTF-8' );
+	header( 'Content-Disposition: attachment; filename="quiz-' . $id . '.txt"' );
+	header( 'X-Content-Type-Options: nosniff' );
+	foreach ( get_quiz_items( $id ) as $item ) { echo $item['q'] . '^' . $item['a'] . "\n"; }
+	exit;
+}
+add_action( 'admin_post_' . PLUGIN_UNDERSCORE . '_download_quiz', __NAMESPACE__ . '\\handle_download_quiz' );

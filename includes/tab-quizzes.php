@@ -51,10 +51,10 @@ $retry = get_and_clear_quiz_upload_retry_data();
 							<option value="<?php echo esc_attr( $type_key ); ?>" <?php selected( $retry['type'], $type_key ); ?>><?php echo esc_html( $type_label ); ?></option>
 						<?php endforeach; ?>
 					</select>
-					<p class="description"><?php esc_html_e( 'Standard: the visitor is shown the question and types the answer. Foreign Language Vocabulary: the visitor may be shown either side of the pair and must type the other.', 'azrcrv-qe' ); ?></p>
+					<p class="description"><?php esc_html_e( 'Standard: the visitor is shown the question and types the answer. Foreign Language Vocabulary: the visitor may be shown either side of the pair and must type the other. Foreign Language Learning: the visitor plays two click-based games (multiple choice and matching pairs) instead of typing an answer.', 'azrcrv-qe' ); ?></p>
 				</td>
 			</tr>
-			<tr>
+			<tr id="quiz-language-row">
 				<th scope="row"><label for="quiz-language"><?php esc_html_e( 'Language', 'azrcrv-qe' ); ?></label></th>
 				<td>
 					<select name="quiz-language" id="quiz-language">
@@ -63,7 +63,7 @@ $retry = get_and_clear_quiz_upload_retry_data();
 							<option value="<?php echo esc_attr( $language_key ); ?>" <?php selected( $retry['language'], $language_key ); ?>><?php echo esc_html( $language['label'] ); ?></option>
 						<?php endforeach; ?>
 					</select>
-					<p class="description"><?php esc_html_e( 'Optional. If set, a row of buttons for this language\'s special characters (e.g. accents, umlauts) is shown below the answer input while taking this quiz, for either quiz type.', 'azrcrv-qe' ); ?></p>
+					<p class="description"><?php esc_html_e( 'Optional. If set, a row of buttons for this language\'s special characters (e.g. accents, umlauts) is shown below the answer input while taking this quiz. Not applicable to Foreign Language Learning quizzes, which have no typed input - this field is hidden when that type is selected.', 'azrcrv-qe' ); ?></p>
 				</td>
 			</tr>
 			<tr>
@@ -132,6 +132,15 @@ $retry = get_and_clear_quiz_upload_retry_data();
 					<td><code><?php echo esc_html( $shortcode_text ); ?></code></td>
 					<td><?php echo esc_html( get_the_date( '', $quiz ) ); ?></td>
 					<td>
+						<a class="button" href="<?php echo esc_url( wp_nonce_url( add_query_arg( array( 'action' => PLUGIN_UNDERSCORE . '_download_quiz', 'quiz_id' => $quiz->ID ), admin_url( 'admin-post.php' ) ), PLUGIN_HYPHEN . '-download-quiz-' . $quiz->ID, PLUGIN_HYPHEN . '-nonce' ) ); ?>"><?php esc_html_e( 'Download', 'azrcrv-qe' ); ?></a>
+						<details><summary><?php esc_html_e( 'Replace', 'azrcrv-qe' ); ?></summary>
+						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data">
+						<input type="hidden" name="action" value="<?php echo esc_attr( PLUGIN_UNDERSCORE ); ?>_upload_quiz" />
+						<input type="hidden" name="replace-id" value="<?php echo esc_attr( $quiz->ID ); ?>" />
+						<?php wp_nonce_field( PLUGIN_HYPHEN . '-upload-quiz', PLUGIN_HYPHEN . '-nonce', false ); ?>
+						<input type="file" name="quiz-file" accept=".txt,.csv" required aria-label="<?php esc_attr_e( 'Replacement text file', 'azrcrv-qe' ); ?>" />
+						<button class="button" type="submit"><?php esc_html_e( 'Replace', 'azrcrv-qe' ); ?></button>
+						</form></details>
 						<a href="<?php echo esc_url( $delete_url ); ?>" class="button azrcrv-qe-delete-quiz" onclick="return confirm('<?php echo esc_js( __( 'Delete this quiz? This cannot be undone.', 'azrcrv-qe' ) ); ?>');">
 							<?php esc_html_e( 'Delete', 'azrcrv-qe' ); ?>
 						</a>

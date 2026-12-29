@@ -47,28 +47,28 @@ function enqueue_admin_assets( $hook ) {
 		PLUGIN_HYPHEN . '-admin-standard',
 		plugins_url( 'assets/css/admin-standard.css', PLUGIN_FILE ),
 		array(),
-		'1.3.1'
+		PLUGIN_VERSION
 	);
 
 	wp_enqueue_style(
 		PLUGIN_HYPHEN . '-admin-pluginmenu',
 		plugins_url( 'assets/css/admin-pluginmenu.css', PLUGIN_FILE ),
 		array(),
-		'1.3.1'
+		PLUGIN_VERSION
 	);
 
 	wp_enqueue_style(
 		PLUGIN_HYPHEN . '-admin',
 		plugins_url( 'assets/css/admin.css', PLUGIN_FILE ),
 		array( PLUGIN_HYPHEN . '-admin-standard' ),
-		'1.3.1'
+		PLUGIN_VERSION
 	);
 
 	wp_enqueue_script(
 		PLUGIN_HYPHEN . '-admin-standard',
 		plugins_url( 'assets/js/admin-standard.js', PLUGIN_FILE ),
 		array(),
-		'1.3.1',
+		PLUGIN_VERSION,
 		true
 	);
 
@@ -76,7 +76,7 @@ function enqueue_admin_assets( $hook ) {
 		PLUGIN_HYPHEN . '-admin',
 		plugins_url( 'assets/js/admin.js', PLUGIN_FILE ),
 		array( PLUGIN_HYPHEN . '-admin-standard' ),
-		'1.3.1',
+		PLUGIN_VERSION,
 		true
 	);
 }
@@ -92,14 +92,14 @@ function register_frontend_assets() {
 		PLUGIN_HYPHEN . '-quiz',
 		plugins_url( 'assets/css/quiz.css', PLUGIN_FILE ),
 		array(),
-		'1.3.1'
+		PLUGIN_VERSION
 	);
 
 	wp_register_script(
 		PLUGIN_HYPHEN . '-quiz',
 		plugins_url( 'assets/js/quiz.js', PLUGIN_FILE ),
 		array(),
-		'1.3.1',
+		PLUGIN_VERSION,
 		true
 	);
 }

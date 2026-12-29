@@ -8,3 +8,599 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: azrcrv-qe\n"
+
+#: includes/tab-other-plugins.php:50
+msgid "%1$s was one of the first plugin developers to start developing for ClassicPress; all plugins are available from %2$s and are integrated with the %3$s plugin for fully integrated, no hassle, updates."
+msgstr ""
+
+#: includes/tab-quizzes.php:61
+msgid "- None -"
+msgstr ""
+
+#: includes/tab-quizzes.php:49
+msgid "- Select -"
+msgstr ""
+
+#: includes/tab-instructions.php:35
+msgid "A Foreign Language Learning quiz additionally needs at least %d question/answer pairs, since a Word Match round always offers three other items as wrong options alongside the correct one."
+msgstr ""
+
+#: includes/functions-menu.php:123
+msgid "A Foreign Language Learning quiz needs at least %d question/answer pairs."
+msgstr ""
+
+#: includes/tab-instructions.php:56
+msgid "A New Quiz button appears at the end of an attempt, for every quiz type - it requests a fresh attempt without reloading the page (a new random selection, and for Foreign Language Vocabulary and Foreign Language Learning quizzes, freshly randomised directions/rounds too)."
+msgstr ""
+
+#: includes/tab-instructions.php:100
+msgid "A note on how grading works"
+msgstr ""
+
+#: includes/functions-menu.php:96
+msgid "A quiz with that name already exists - please choose a different name."
+msgstr ""
+
+#: includes/tab-quizzes.php:42
+msgid "A unique name for this quiz - this is what you reference in the shortcode."
+msgstr ""
+
+#: includes/tab-quizzes.php:102
+msgid "Actions"
+msgstr ""
+
+#: includes/functions-languages.php:149
+msgid "Albanian"
+msgstr ""
+
+#: includes/tab-instructions.php:101
+msgid "Attempts are graded entirely in the visitor's browser, with no data sent back to your site - which also means the correct answers for the questions in an attempt are present in that page's source while the attempt is in progress. This keeps the front end simple and dependency-free, but this plugin is not intended for anti-cheat or high-stakes assessment use."
+msgstr ""
+
+#: includes/functions-languages.php:169
+msgid "Bosnian"
+msgstr ""
+
+#: includes/tab-instructions.php:40
+msgid "Both sides of every line must have something on them. A line with the ^ but nothing after it (a translation that was never filled in, for example) is rejected, even though the ^ itself is present and correctly placed."
+msgstr ""
+
+#: includes/functions-menu.php:102
+msgid "Choose a TXT or CSV file no larger than 2 MiB."
+msgstr ""
+
+#: includes/tab-instructions.php:47
+msgid "Click Upload Quiz. The ready-to-use shortcode for your quiz is then shown in the list below."
+msgstr ""
+
+#: includes/functions-shortcodes.php:405
+msgid "Correct"
+msgstr ""
+
+#: includes/functions-shortcodes.php:366
+msgid "Correct answer"
+msgstr ""
+
+#: includes/functions-languages.php:165
+msgid "Croatian"
+msgstr ""
+
+#: includes/functions-languages.php:133
+msgid "Czech"
+msgstr ""
+
+#: includes/functions-languages.php:93
+msgid "Danish"
+msgstr ""
+
+#: includes/tab-settings.php:31
+msgid "Default Number of Questions"
+msgstr ""
+
+#: includes/tab-quizzes.php:145
+msgid "Delete"
+msgstr ""
+
+#: includes/tab-quizzes.php:144
+msgid "Delete this quiz? This cannot be undone."
+msgstr ""
+
+#: includes/tab-instructions.php:73
+msgid "Description"
+msgstr ""
+
+#: includes/tab-quizzes.php:135
+msgid "Download"
+msgstr ""
+
+#: includes/functions-languages.php:89
+msgid "Dutch"
+msgstr ""
+
+#: includes/tab-instructions.php:24
+msgid "Each line of the uploaded file is one question/answer pair, with a single circumflex (^) separating the two - not a comma, so ordinary punctuation in your questions and answers never needs escaping:"
+msgstr ""
+
+#: includes/functions-languages.php:117
+msgid "Estonian"
+msgstr ""
+
+#: includes/functions-languages.php:109
+msgid "Faroese"
+msgstr ""
+
+#: includes/tab-instructions.php:30
+msgid "Files must be saved as UTF-8 text, which any spreadsheet or text editor can do, so accented and non-Latin characters are supported."
+msgstr ""
+
+#: includes/functions-languages.php:113
+msgid "Finnish"
+msgstr ""
+
+#: includes/tab-instructions.php:27
+msgid "For a Foreign Language Vocabulary or Foreign Language Learning quiz, the same format is used - one side is simply the word/phrase, the other its translation:"
+msgstr ""
+
+#: includes/tab-instructions.php:63 includes/functions-quizzes.php:38
+msgid "Foreign Language Learning"
+msgstr ""
+
+#: includes/tab-instructions.php:58
+msgid "Foreign Language Learning quizzes have no score and no Try Again button - a Word Match question or Matching Board round simply stays on screen until it's solved, however many wrong attempts it takes, so there's nothing to retry once the quiz is complete."
+msgstr ""
+
+#: includes/tab-instructions.php:95
+msgid "Foreign Language Learning quizzes only. Overrides the site's \"Matching Round - Maximum Words\" setting for this shortcode. Ignored for other quiz types."
+msgstr ""
+
+#: includes/tab-instructions.php:90
+msgid "Foreign Language Learning quizzes only. Overrides the site's \"Matching Round - Minimum Words\" setting for this shortcode. Ignored for other quiz types."
+msgstr ""
+
+#: includes/tab-settings.php:41
+msgid "Foreign Language Learning quizzes only: the fewest word pairs a Matching Board round will use. Used whenever a shortcode does not specify its own \"matching-min\" parameter."
+msgstr ""
+
+#: includes/tab-settings.php:52
+msgid "Foreign Language Learning quizzes only: the most word pairs a Matching Board round will use. Used whenever a shortcode does not specify its own \"matching-max\" parameter. Capped at %d."
+msgstr ""
+
+#: includes/tab-instructions.php:62 includes/functions-quizzes.php:37
+msgid "Foreign Language Vocabulary"
+msgstr ""
+
+#: includes/functions-languages.php:73
+msgid "French"
+msgstr ""
+
+#: includes/functions-languages.php:69
+msgid "German"
+msgstr ""
+
+#: includes/tab-instructions.php:45
+msgid "Give the quiz a unique name, choose its type, and select your text file."
+msgstr ""
+
+#: includes/tab-instructions.php:85
+msgid "How many items to ask in this attempt. If omitted, the site default from the Settings tab is used. If greater than the quiz's total items, it is capped automatically. For a Foreign Language Learning quiz, this is the number of rounds attempted instead - if the quiz runs out of words before that many rounds are played, the attempt simply ends early."
+msgstr ""
+
+#: includes/functions-languages.php:141
+msgid "Hungarian"
+msgstr ""
+
+#: includes/functions-languages.php:105
+msgid "Icelandic"
+msgstr ""
+
+#: includes/tab-instructions.php:51
+msgid "If a quiz has a Language set, a row of character buttons appears below the answer box. Clicking one inserts that character at the current cursor position, exactly as typing it would. A Shift button switches the row to the uppercase form of each character for the next one clicked - useful for words that need a capital letter, such as German nouns."
+msgstr ""
+
+#: includes/functions-shortcodes.php:406
+msgid "Incorrect"
+msgstr ""
+
+#: includes/functions-shortcodes.php:368
+msgid "Insert %s"
+msgstr ""
+
+#: includes/tab-instructions.php:19 includes/tabs-output.php:28
+msgid "Instructions"
+msgstr ""
+
+#: includes/functions-languages.php:161
+msgid "Irish"
+msgstr ""
+
+#: includes/functions-languages.php:77
+msgid "Italian"
+msgstr ""
+
+#: includes/tab-quizzes.php:99
+msgid "Items"
+msgstr ""
+
+#: includes/tab-quizzes.php:58 includes/tab-quizzes.php:98
+msgid "Language"
+msgstr ""
+
+#: includes/functions-languages.php:121
+msgid "Latvian"
+msgstr ""
+
+#: includes/functions-menu.php:142
+msgid "Line %d does not contain exactly one ^ separating a question from an answer."
+msgstr ""
+
+#: includes/functions-menu.php:148
+msgid "Line %d has a ^ in the right place, but the question or the answer on one side of it is blank."
+msgstr ""
+
+#: includes/functions-languages.php:125
+msgid "Lithuanian"
+msgstr ""
+
+#: includes/functions-languages.php:153
+msgid "Maltese"
+msgstr ""
+
+#: includes/tab-settings.php:45
+msgid "Matching Round - Maximum Words"
+msgstr ""
+
+#: includes/tab-settings.php:38
+msgid "Matching Round - Minimum Words"
+msgstr ""
+
+#: includes/functions-languages.php:177
+msgid "Montenegrin"
+msgstr ""
+
+#: includes/tab-instructions.php:80
+msgid "Must exactly match an uploaded quiz's name (not case sensitive)."
+msgstr ""
+
+#: includes/tab-quizzes.php:39 includes/tab-quizzes.php:96
+msgid "Name"
+msgstr ""
+
+#: includes/functions-shortcodes.php:371 includes/functions-shortcodes.php:404
+msgid "New Quiz"
+msgstr ""
+
+#: includes/functions-shortcodes.php:362
+msgid "Next"
+msgstr ""
+
+#: includes/functions-shortcodes.php:407
+msgid "Nice work - you've completed this quiz!"
+msgstr ""
+
+#: includes/tab-instructions.php:84 includes/tab-instructions.php:89 includes/tab-instructions.php:94
+msgid "No"
+msgstr ""
+
+#: includes/tab-quizzes.php:89
+msgid "No quizzes have been uploaded yet."
+msgstr ""
+
+#: includes/functions-languages.php:97
+msgid "Norwegian"
+msgstr ""
+
+#: includes/tab-instructions.php:57
+msgid "On a Foreign Language Vocabulary quiz, if any answers were wrong, a Try Again button also appears at the very end, after the answer review. Clicking it restarts immediately with only the questions just missed, without reloading the page - useful for drilling down on what still needs practice. It is not shown if every answer was correct."
+msgstr ""
+
+#: includes/tab-quizzes.php:73
+msgid "One question/answer pair per line, in the form question^answer (a single circumflex separates the two)."
+msgstr ""
+
+#: includes/tab-instructions.php:44
+msgid "Open the Quizzes tab."
+msgstr ""
+
+#: includes/tab-quizzes.php:66
+msgid "Optional. If set, a row of buttons for this language's special characters (e.g. accents, umlauts) is shown below the answer input while taking this quiz. Not applicable to Foreign Language Learning quizzes, which have no typed input - this field is hidden when that type is selected."
+msgstr ""
+
+#: includes/tab-instructions.php:46
+msgid "Optionally, choose a Language - this adds a row of buttons for that language's special characters (accents, umlauts, and similar) below the answer box while the quiz is being taken. Not offered for Foreign Language Learning quizzes, which have no typed input."
+msgstr ""
+
+#: includes/tab-other-plugins.php:41
+msgid "Other Plugins"
+msgstr ""
+
+#: includes/tab-other-plugins.php:53
+msgid "Other plugins available from %s, which you are not using, are:"
+msgstr ""
+
+#: includes/tab-instructions.php:71
+msgid "Parameter"
+msgstr ""
+
+#: includes/tab-instructions.php:66
+msgid "Place the shortcode shown against a quiz in the Quizzes tab into any post or page:"
+msgstr ""
+
+#: includes/functions-menu.php:103
+msgid "Please choose a text file to upload."
+msgstr ""
+
+#: includes/functions-menu.php:97
+msgid "Please choose a valid quiz type."
+msgstr ""
+
+#: includes/functions-menu.php:95
+msgid "Please enter a name for the quiz."
+msgstr ""
+
+#: includes/functions-languages.php:129
+msgid "Polish"
+msgstr ""
+
+#: includes/functions-languages.php:85
+msgid "Portuguese"
+msgstr ""
+
+#: includes/functions-quizzes.php:63
+msgid "Quiz"
+msgstr ""
+
+#: includes/functions-menu.php:48 includes/functions-menu.php:49
+msgid "Quiz Engine"
+msgstr ""
+
+#: includes/tab-quizzes.php:46
+msgid "Quiz Type"
+msgstr ""
+
+#: includes/functions-menu.php:93
+msgid "Quiz deleted."
+msgstr ""
+
+#: includes/functions-shortcodes.php:310
+msgid "Quiz not found."
+msgstr ""
+
+#: includes/functions-shortcodes.php:304
+msgid "Quiz not found: \"%s\"."
+msgstr ""
+
+#: includes/functions-menu.php:98
+msgid "Quiz replaced."
+msgstr ""
+
+#: includes/functions-menu.php:92
+msgid "Quiz uploaded."
+msgstr ""
+
+#: includes/functions-quizzes.php:62 includes/tabs-output.php:26
+msgid "Quizzes"
+msgstr ""
+
+#: includes/tab-quizzes.php:136 includes/tab-quizzes.php:142
+msgid "Replace"
+msgstr ""
+
+#: includes/tab-quizzes.php:141
+msgid "Replacement text file"
+msgstr ""
+
+#: includes/tab-instructions.php:72
+msgid "Required"
+msgstr ""
+
+#: includes/functions-languages.php:145
+msgid "Romanian"
+msgstr ""
+
+#: includes/tab-settings.php:62
+msgid "Save Settings"
+msgstr ""
+
+#: includes/functions-menu.php:94
+msgid "Security check failed - please try again."
+msgstr ""
+
+#: includes/functions-languages.php:173
+msgid "Serbian (Latin)"
+msgstr ""
+
+#: includes/functions-menu.php:34 includes/tabs-output.php:27
+msgid "Settings"
+msgstr ""
+
+#: includes/functions-menu.php:91
+msgid "Settings saved."
+msgstr ""
+
+#: includes/functions-shortcodes.php:369
+msgid "Shift"
+msgstr ""
+
+#: includes/tab-quizzes.php:100
+msgid "Shortcode"
+msgstr ""
+
+#: includes/functions-languages.php:137
+msgid "Slovak"
+msgstr ""
+
+#: includes/functions-languages.php:181
+msgid "Slovenian"
+msgstr ""
+
+#: includes/functions-languages.php:81
+msgid "Spanish"
+msgstr ""
+
+#: includes/tab-instructions.php:61 includes/functions-quizzes.php:36
+msgid "Standard"
+msgstr ""
+
+#: includes/tab-quizzes.php:54
+msgid "Standard: the visitor is shown the question and types the answer. Foreign Language Vocabulary: the visitor may be shown either side of the pair and must type the other. Foreign Language Learning: the visitor plays two click-based games (multiple choice and matching pairs) instead of typing an answer."
+msgstr ""
+
+#: includes/functions-shortcodes.php:361
+msgid "Submit"
+msgstr ""
+
+#: includes/tabs-output.php:95
+msgid "Support"
+msgstr ""
+
+#: includes/functions-languages.php:101
+msgid "Swedish"
+msgstr ""
+
+#: includes/tab-quizzes.php:70
+msgid "Text File"
+msgstr ""
+
+#: includes/functions-menu.php:127
+msgid "That quiz could not be found - it may already have been deleted."
+msgstr ""
+
+#: includes/functions-menu.php:101
+msgid "The file contains invalid control characters."
+msgstr ""
+
+#: includes/functions-menu.php:104
+msgid "The file could not be uploaded - please try again."
+msgstr ""
+
+#: includes/tab-instructions.php:23
+msgid "The file format"
+msgstr ""
+
+#: includes/tab-quizzes.php:75
+msgid "The previous upload did not succeed, so the fields above have been filled back in - you just need to choose the file again."
+msgstr ""
+
+#: includes/functions-menu.php:100
+msgid "The quiz could not be saved or deleted."
+msgstr ""
+
+#: includes/functions-menu.php:99
+msgid "The quiz has insufficient distinct pairs for a learning round."
+msgstr ""
+
+#: includes/tab-instructions.php:60
+msgid "The three quiz types"
+msgstr ""
+
+#: includes/functions-menu.php:106
+msgid "The uploaded file contains no items."
+msgstr ""
+
+#: includes/functions-menu.php:114 includes/functions-menu.php:115
+msgid "The uploaded file could not be parsed."
+msgstr ""
+
+#: includes/functions-menu.php:105
+msgid "The uploaded file is not valid UTF-8 text."
+msgstr ""
+
+#: includes/tab-instructions.php:52
+msgid "This is only a typing aid - answers are still matched without regard to case, so using the correct case is never required to be marked correct."
+msgstr ""
+
+#: includes/tab-instructions.php:21
+msgid "This plugin lets you upload simple text-file quizzes and make them available to visitors via a shortcode."
+msgstr ""
+
+#: includes/functions-shortcodes.php:370
+msgid "Try Again"
+msgstr ""
+
+#: includes/tab-instructions.php:54
+msgid "Trying again"
+msgstr ""
+
+#: includes/functions-languages.php:185
+msgid "Turkish"
+msgstr ""
+
+#: includes/tab-quizzes.php:97
+msgid "Type"
+msgstr ""
+
+#: includes/tab-instructions.php:50
+msgid "Typing special characters"
+msgstr ""
+
+#: includes/tab-quizzes.php:82
+msgid "Upload Quiz"
+msgstr ""
+
+#: includes/tab-quizzes.php:29
+msgid "Upload a Quiz"
+msgstr ""
+
+#: includes/tab-quizzes.php:101
+msgid "Uploaded"
+msgstr ""
+
+#: includes/tab-quizzes.php:85
+msgid "Uploaded Quizzes"
+msgstr ""
+
+#: includes/tab-instructions.php:42
+msgid "Uploading a quiz"
+msgstr ""
+
+#: includes/tab-instructions.php:55
+msgid "Use Replace to update the questions in an existing quiz without changing its name or settings, or Download to export its pairs. TXT and CSV uploads are limited to 2 MiB."
+msgstr ""
+
+#: includes/tab-settings.php:34
+msgid "Used whenever a shortcode does not specify its own \"questions\" parameter. For Foreign Language Learning quizzes, this is the number of rounds attempted, not the number of words used."
+msgstr ""
+
+#: includes/tab-instructions.php:65
+msgid "Using the shortcode"
+msgstr ""
+
+#: includes/functions-languages.php:157
+msgid "Welsh"
+msgstr ""
+
+#: includes/tab-instructions.php:79
+msgid "Yes"
+msgstr ""
+
+#: includes/tabs-output.php:104
+msgid "You can help support the development of our free plugins by donating a small amount of money."
+msgstr ""
+
+#: includes/functions-quizzes.php:317 includes/functions-quizzes.php:482 includes/functions-quizzes.php:509 includes/functions-settings.php:134
+msgid "You do not have permissions to perform this action."
+msgstr ""
+
+#: includes/functions-menu.php:63
+msgid "You do not have sufficient permissions to access this page."
+msgstr ""
+
+#: includes/functions-shortcodes.php:364
+msgid "You scored %1$d / %2$d."
+msgstr ""
+
+#: includes/functions-shortcodes.php:365
+msgid "Your answer"
+msgstr ""
+
+#: includes/tab-instructions.php:62
+msgid "for each item, the visitor may be shown either side of the pair (chosen at random) and must type the other. At the end, every item asked is listed with the visitor's answer, a tick or cross, and the correct answer, alongside the total score."
+msgstr ""
+
+#: includes/tab-instructions.php:61
+msgid "the visitor is always shown the question and types the answer. At the end, only a total score is shown."
+msgstr ""
+
+#: includes/tab-instructions.php:63
+msgid "the visitor plays a sequence of rounds, each either a Word Match (a prompt word plus four clickable options, one correct) or a Matching Board (two columns of words to pair up by clicking). Wrong picks are shown but never lock the visitor out - a round stays open until it's solved. There is no typed input, no per-item score, and no Language field; the quiz simply ends once the requested number of rounds has been played, or sooner if the quiz runs out of words first."
+msgstr ""

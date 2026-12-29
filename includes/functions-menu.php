@@ -95,6 +95,11 @@ function render_admin_notice( $message_key ) {
 		'quiz-name-missing'          => array( 'error', __( 'Please enter a name for the quiz.', 'azrcrv-qe' ) ),
 		'quiz-name-in-use'           => array( 'error', __( 'A quiz with that name already exists - please choose a different name.', 'azrcrv-qe' ) ),
 		'quiz-type-invalid'          => array( 'error', __( 'Please choose a valid quiz type.', 'azrcrv-qe' ) ),
+		'quiz-replaced' => array( 'success', __( 'Quiz replaced.', 'azrcrv-qe' ) ),
+		'quiz-file-insufficient-distinct-items' => array( 'error', __( 'The quiz has insufficient distinct pairs for a learning round.', 'azrcrv-qe' ) ),
+		'quiz-storage-error' => array( 'error', __( 'The quiz could not be saved or deleted.', 'azrcrv-qe' ) ),
+		'quiz-file-invalid-content' => array( 'error', __( 'The file contains invalid control characters.', 'azrcrv-qe' ) ),
+		'quiz-file-invalid-upload' => array( 'error', __( 'Choose a TXT or CSV file no larger than 2 MiB.', 'azrcrv-qe' ) ),
 		'quiz-file-missing'          => array( 'error', __( 'Please choose a text file to upload.', 'azrcrv-qe' ) ),
 		'quiz-file-upload-error'     => array( 'error', __( 'The file could not be uploaded - please try again.', 'azrcrv-qe' ) ),
 		'quiz-file-not-utf8'         => array( 'error', __( 'The uploaded file is not valid UTF-8 text.', 'azrcrv-qe' ) ),
@@ -108,6 +113,17 @@ function render_admin_notice( $message_key ) {
 		// and correctly placed.
 		'quiz-file-wrong-caret-count' => array( 'error', __( 'The uploaded file could not be parsed.', 'azrcrv-qe' ) ),
 		'quiz-file-empty-field'       => array( 'error', __( 'The uploaded file could not be parsed.', 'azrcrv-qe' ) ),
+		// Learning PRD s6.1 - a separate message from 'quiz-file-empty',
+		// since the file did parse successfully; it simply doesn't have
+		// enough items for this specific quiz type's Word Match round.
+		'quiz-file-insufficient-items-for-learning-type' => array(
+			'error',
+			sprintf(
+				/* translators: %d: the minimum number of items required. */
+				__( 'A Foreign Language Learning quiz needs at least %d question/answer pairs.', 'azrcrv-qe' ),
+				LEARNING_TYPE_MINIMUM_ITEMS
+			),
+		),
 		'quiz-not-found'             => array( 'error', __( 'That quiz could not be found - it may already have been deleted.', 'azrcrv-qe' ) ),
 	);
 
